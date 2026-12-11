@@ -104,8 +104,14 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+        // Portrait phone shape (9:16) that fits the window height.
+        function fitPhone() {
+          var h = Math.max(320, Math.min(960, window.innerHeight - 60));
+          canvas.style.height = h + "px";
+          canvas.style.width = Math.round(h * 9 / 16) + "px";
+        }
+        fitPhone();
+        window.addEventListener("resize", fitPhone);
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
